@@ -243,7 +243,7 @@
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
           <h5 class="fw-bold mb-3 text-white">{{ $s->store_name ?? __('messages.Store') }}</h5>
-          <p class="small text-muted mb-3">{{ $s->footer_text ?? __('messages.FooterAbout') }}</p>
+          <p class="small text-light text-opacity-75 mb-3" style="line-height: 1.6;">{{ $s->footer_text ?? __('messages.FooterAbout') }}</p>
           
           <div class="d-flex flex-column gap-2 small text-light text-opacity-75">
             @if(!empty($contactAddress))
