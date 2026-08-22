@@ -1,6 +1,15 @@
 {{-- resources/views/layouts/store.blade.php (refactored to use messages.* keys) --}}
 @php
   use Illuminate\Support\Str;
+  use App\Models\StoreSetting;
+  use App\Models\Setting;
+
+  $s = $s ?? StoreSetting::first();
+  $sys = Setting::first();
+
+  $contactAddress = !empty($s->contact_address) ? $s->contact_address : ($sys->CompanyAdress ?? '');
+  $contactPhone   = !empty($s->contact_phone) ? $s->contact_phone : ($sys->CompanyPhone ?? '');
+  $contactEmail   = !empty($s->contact_email) ? $s->contact_email : ($sys->email ?? '');
 
   // Safe defaults
   $primary   = $s->primary_color   ?? '#6c5ce7';
@@ -237,22 +246,22 @@
           <p class="small text-muted mb-3">{{ $s->footer_text ?? __('messages.FooterAbout') }}</p>
           
           <div class="d-flex flex-column gap-2 small text-light text-opacity-75">
-            @if(!empty($s->contact_address))
+            @if(!empty($contactAddress))
               <div class="d-flex align-items-start gap-2">
                 <i class="bi bi-geo-alt-fill text-primary mt-1"></i>
-                <span>{{ $s->contact_address }}</span>
+                <span>{{ $contactAddress }}</span>
               </div>
             @endif
-            @if(!empty($s->contact_phone))
+            @if(!empty($contactPhone))
               <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-telephone-fill text-primary"></i>
-                <a href="tel:{{ preg_replace('/\s+/', '', $s->contact_phone) }}" class="link-light text-opacity-75 text-decoration-none">{{ $s->contact_phone }}</a>
+                <a href="tel:{{ preg_replace('/\s+/', '', $contactPhone) }}" class="link-light text-opacity-75 text-decoration-none">{{ $contactPhone }}</a>
               </div>
             @endif
-            @if(!empty($s->contact_email))
+            @if(!empty($contactEmail))
               <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-envelope-fill text-primary"></i>
-                <a href="mailto:{{ $s->contact_email }}" class="link-light text-opacity-75 text-decoration-none">{{ $s->contact_email }}</a>
+                <a href="mailto:{{ $contactEmail }}" class="link-light text-opacity-75 text-decoration-none">{{ $contactEmail }}</a>
               </div>
             @endif
           </div>
@@ -270,8 +279,8 @@
           <h6 class="fw-bold text-white mb-3">{{ __('messages.Support') }}</h6>
           <ul class="list-unstyled small d-flex flex-column gap-2">
             <li><a class="link-light text-opacity-75 text-decoration-none" href="{{ route('store.contact') }}">{{ __('messages.ContactUs') }}</a></li>
-            @if(!empty($s->contact_phone))
-              <li><a class="link-light text-opacity-75 text-decoration-none" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $s->contact_phone) }}" target="_blank"><i class="bi bi-whatsapp text-success me-1"></i>WhatsApp</a></li>
+            @if(!empty($contactPhone))
+              <li><a class="link-light text-opacity-75 text-decoration-none" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $contactPhone) }}" target="_blank"><i class="bi bi-whatsapp text-success me-1"></i>WhatsApp</a></li>
             @endif
           </ul>
         </div>
