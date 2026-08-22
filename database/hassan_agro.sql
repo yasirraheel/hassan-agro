@@ -3720,7 +3720,7 @@ CREATE TABLE `settings` (
 
 LOCK TABLES `settings` WRITE;
 /*!40000 ALTER TABLE `settings` DISABLE KEYS */;
-INSERT INTO `settings` VALUES (1,'admin@example.com',2,'Hassan Agro Chemicals',NULL,'6315996770','3618 Abia Martin Drive',NULL,'68323658Gemini_Generated_Image_gx748wgx748wgx74.jpg','favicon.ico',0,'null','a4','Hassan Agro Chemicals','ShahabTech',1,1,0,2,'en',1,0.00,'SL','PR','QT','AD','TR','RT','RT',0,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,1,1,'YYYY-MM-DD',NULL,0,0,0,1,'Stocky | Ultimate Inventory With POS','Ultimate Inventory With POS','Welcome back!','Sign in to access your account and keep your operations in sync.','Sign In','Access your dashboard and manage everything from one place.',NULL,'2026-08-21 22:07:14.000000',NULL);
+INSERT INTO `settings` VALUES (1,'muhammadasif@gmail.com',2,'Hassan Agro Chemicals',NULL,'6315996770','3618 Abia Martin Drive',NULL,'68323658Gemini_Generated_Image_gx748wgx748wgx74.jpg','favicon.ico',0,'null','a4','Hassan Agro Chemicals','ShahabTech',1,1,0,2,'en',1,0.00,'SL','PR','QT','AD','TR','RT','RT',0,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,1,1,'YYYY-MM-DD',NULL,0,0,0,1,'Stocky | Ultimate Inventory With POS','Ultimate Inventory With POS','Welcome back!','Sign in to access your account and keep your operations in sync.','Sign In','Access your dashboard and manage everything from one place.',NULL,'2026-08-22 04:05:54.000000',NULL);
 /*!40000 ALTER TABLE `settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3892,7 +3892,7 @@ CREATE TABLE `store_settings` (
 
 LOCK TABLES `store_settings` WRITE;
 /*!40000 ALTER TABLE `store_settings` DISABLE KEYS */;
-INSERT INTO `store_settings` VALUES (1,1,'Hassan Agro Chemicals','images/store/89c652f2-5110-4b5e-ae72-1362d3f75db4.png','images/store/0f8c4086-f5ef-44be-b2e8-05b10a7c1ec4.png','#33db5d','#00c2ff','Arial, sans-serif','Sell online & in-store','Beautiful storefront. Synced inventory.','images/store/8c7992a0-ef9d-4e86-954f-09e9a5a799d5.png','[{\"type\":\"hero\"},{\"type\":\"newsletter\"}]','default','[{\"platform\":\"facebook\",\"url\":\"https://facebook.com\"},{\"platform\":\"instagram\",\"url\":\"https://instagram.com\"}]',1,1,0,'Rs','en','info@storex.test','+1234567890','123 Main St, Sample City','Hassan Agro Chemicals','A modern online storefront powered by your POS & Inventory system.','🚚 Free shipping on orders over $99','🔥 Summer deals are live!','A beautiful demo storefront paired with your POS & Inventory system.','2026-08-21 12:15:27','2026-08-21 22:08:48');
+INSERT INTO `store_settings` VALUES (1,1,'Hassan Agro Chemicals','images/store/89c652f2-5110-4b5e-ae72-1362d3f75db4.png','images/store/0f8c4086-f5ef-44be-b2e8-05b10a7c1ec4.png','#33db5d','#00c2ff','Arial, sans-serif','Sell online & in-store','Beautiful storefront. Synced inventory.','images/store/8c7992a0-ef9d-4e86-954f-09e9a5a799d5.png','[{\"type\":\"hero\"},{\"type\":\"newsletter\"}]','default','[{\"platform\":\"facebook\",\"url\":\"https://facebook.com\"},{\"platform\":\"instagram\",\"url\":\"https://instagram.com\"}]',1,1,0,'Rs','en','muhammadasif@gmail.com','+1234567890','123 Main St, Sample City','Hassan Agro Chemicals','A modern online storefront powered by your POS & Inventory system.','🚚 Free shipping on orders over $99','🔥 Summer deals are live!','A beautiful demo storefront paired with your POS & Inventory system.','2026-08-21 12:15:27','2026-08-22 04:05:54');
 /*!40000 ALTER TABLE `store_settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -4371,7 +4371,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'William','Castillo','William Castillo','admin@example.com','$2y$10$mx2mpMb/VZ.vYPjwUskzLOxuAiTe9eCX2LenUYdZxooSP1UZ5lIju',NULL,'no_avatar.png','0123456789',1,1,1,1,NULL,'2026-08-21 22:03:29.000000',NULL);
+INSERT INTO `users` VALUES (1,'Muhammad','Asif','Muhammad Asif','muhammadasif@gmail.com','$2y$10$sb.S5WbjlnvWgjFUp9msIevuscFWu11PPC1bC1EcXN0QbCTt4TK3i',NULL,'no_avatar.png','0123456789',1,1,1,1,NULL,'2026-08-22 04:05:54.000000',NULL);
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -4476,4 +4476,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-08-22 13:42:17
+-- Dump completed on 2026-08-22 14:06:11
