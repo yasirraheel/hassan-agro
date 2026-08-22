@@ -262,6 +262,7 @@
     position:absolute; inset:0;
     background: linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 50%);
     opacity:0; transition: opacity .2s ease;
+    pointer-events: none;
   }
   .product-media:hover .media-gradient{ opacity:.9; }
 

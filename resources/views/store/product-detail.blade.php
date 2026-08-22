@@ -167,7 +167,7 @@
             @if($variants->isNotEmpty())
               <div class="mb-4">
                 <label class="form-label fw-bold text-dark d-flex justify-content-between">
-                  <span>{{ __('messages.SelectVariant') ?? 'Select Packaging / Packing' }}:</span>
+                  <span>Select Packaging / Packing:</span>
                   <span class="text-muted small" id="selectedVariantNameLabel">{{ $variants->first()->name }}</span>
                 </label>
                 <div class="d-flex flex-wrap gap-2" id="variantSelectorGroup">
@@ -190,11 +190,11 @@
 
             {{-- Quantity Stepper & Stock --}}
             <div class="mb-4">
-              <label class="form-label fw-bold text-dark">{{ __('messages.Quantity') ?? 'Quantity' }}:</label>
+              <label class="form-label fw-bold text-dark">Quantity:</label>
               <div class="d-flex align-items-center gap-3">
                 <div class="input-group" style="width: 140px;">
                   <button class="btn btn-outline-secondary px-3" type="button" id="btnQtyMinus"><i class="bi bi-dash"></i></button>
-                  <input type="number" id="inputProductQty" class="form-control text-center fw-bold" value="1" min="1" max="999">
+                  <input type="number" id="inputProductQty" class="form-control text-center fw-bold fs-6 qty-no-spinners" value="1" min="1" max="999" style="min-width: 48px;">
                   <button class="btn btn-outline-secondary px-3" type="button" id="btnQtyPlus"><i class="bi bi-plus"></i></button>
                 </div>
                 <div class="small text-muted" id="stockStatusText">
@@ -596,6 +596,17 @@ document.addEventListener('DOMContentLoaded', function() {
 .variant-pill-btn.active .badge {
   background-color: #fff !important;
   color: var(--brand, #6c5ce7) !important;
+}
+
+/* Hide native up/down number spin buttons */
+input[type=number].qty-no-spinners::-webkit-inner-spin-button,
+input[type=number].qty-no-spinners::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+input[type=number].qty-no-spinners {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
 }
 </style>
 @endsection

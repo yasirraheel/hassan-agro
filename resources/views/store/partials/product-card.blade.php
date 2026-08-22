@@ -37,20 +37,19 @@
 @endphp
 <div class="card product-card border-0 rounded-4 shadow-sm h-100">
   <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden">
-    <a href="{{ $detailUrl }}" class="d-block w-100 h-100 text-decoration-none">
-      <img src="{{ $imgUrl }}" class="img-cover" alt="{{ $p->name }}">
+    <a href="{{ $detailUrl }}" class="d-block w-100 h-100 text-decoration-none position-absolute top-0 start-0" style="z-index: 2;" title="{{ $p->name }}">
+      <img src="{{ $imgUrl }}" class="img-cover w-100 h-100" alt="{{ $p->name }}" style="cursor: pointer;">
     </a>
 
-    <div class="icon-stack">
+    <div class="icon-stack" style="z-index: 4;">
       <a href="{{ $detailUrl }}"
          class="btn btn-light btn-sm rounded-circle shadow position-absolute top-0 end-0 m-2"
-         title="View Details"
-         style="z-index:3">
+         title="View Details">
         <i class="bi bi-eye"></i>
       </a>
     </div>
 
-    <div class="media-gradient"></div>
+    <div class="media-gradient" style="pointer-events: none; z-index: 1;"></div>
   </div>
 
   <div class="card-body p-3">
