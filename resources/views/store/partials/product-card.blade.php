@@ -36,12 +36,14 @@
   $detailUrl = route('store.product.show', $p->code ?: $p->id);
 @endphp
 <div class="card product-card border-0 rounded-4 shadow-sm h-100">
-  <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden bg-light">
+  <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden bg-light" 
+       onclick="window.location.href='{{ $detailUrl }}';" 
+       style="cursor: pointer;">
     <a href="{{ $detailUrl }}" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none position-absolute top-0 start-0 p-2" style="z-index: 2;" title="{{ $p->name }}">
       <img src="{{ $imgUrl }}" class="img-fluid object-fit-contain w-100 h-100" alt="{{ $p->name }}" style="cursor: pointer; max-height: 100%;">
     </a>
 
-    <div class="icon-stack" style="z-index: 4;">
+    <div class="icon-stack" style="z-index: 4;" onclick="event.stopPropagation();">
       <a href="{{ $detailUrl }}"
          class="btn btn-light btn-sm rounded-circle shadow position-absolute top-0 end-0 m-2"
          title="View Details">
@@ -52,7 +54,7 @@
     <div class="media-gradient" style="pointer-events: none; z-index: 1;"></div>
   </div>
 
-  <div class="card-body p-3">
+  <div class="card-body p-3" onclick="window.location.href='{{ $detailUrl }}';" style="cursor: pointer;">
     <h6 class="product-title text-truncate mb-1" title="{{ $p->name }}">
       <a href="{{ $detailUrl }}" class="text-reset text-decoration-none fw-semibold">{{ $p->name }}</a>
     </h6>
@@ -66,7 +68,7 @@
     @endif
   </div>
 
-  <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+  <div class="card-footer bg-white border-0 pt-0 pb-3 px-3" onclick="event.stopPropagation();">
     <div class="d-grid">
       <button type="button"
               class="btn btn-sm btn-primary w-100 js-add-to-cart {{ !$isAvailable ? 'disabled' : '' }}"

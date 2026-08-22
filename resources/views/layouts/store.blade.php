@@ -693,6 +693,18 @@
         if (status) status.textContent = '';
       }, 800);
     });
+
+    // Delegated click on product cards (media, title, body)
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('button, input, select, .js-add-to-cart, .card-footer, [data-bs-toggle]')) return;
+      var card = e.target.closest('.product-card');
+      if (card) {
+        var link = card.querySelector('a[href*="/product/"]');
+        if (link && link.href) {
+          window.location.href = link.href;
+        }
+      }
+    });
   }
   </script>
 
