@@ -472,71 +472,67 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Function to Add Item to Existing Store Cart
+  // Function to Add Item to Existing Store Cart (CartLS)
   function addToCart(redirectToCheckout = false) {
     const qty = parseInt(qtyInput.value, 10) || 1;
     const isVar = baseProduct.selectedVariant !== null;
 
     const cartItem = {
-      id: isVar ? baseProduct.selectedVariant.id : baseProduct.id,
-      product_id: baseProduct.id,
-      name: baseProduct.name,
-      variant_name: isVar ? baseProduct.selectedVariant.name : null,
-      price: isVar ? baseProduct.selectedVariant.price : baseProduct.price,
+      id: isVar ? (baseProduct.id + '-' + baseProduct.selectedVariant.id) : String(baseProduct.id),
+      name: isVar ? (baseProduct.name + ' (' + baseProduct.selectedVariant.name + ')') : baseProduct.name,
+      price: Number(isVar ? baseProduct.selectedVariant.price : baseProduct.price) || 0,
       image: (isVar && baseProduct.selectedVariant.image) ? baseProduct.selectedVariant.image : baseProduct.image,
-      qty: qty,
-      stock: isVar ? baseProduct.selectedVariant.stock : baseProduct.stock
+      slug: baseProduct.code || '',
+      currency: baseProduct.currency || '$',
     };
 
-    // StoreCart in localStorage (matching store layout structure)
+    const itemStock = isVar ? baseProduct.selectedVariant.stock : baseProduct.stock;
+    if (itemStock !== undefined && itemStock !== null) {
+      cartItem.stock = itemStock;
+    }
+
     try {
-      let cart = JSON.parse(localStorage.getItem('store_cart') || '[]');
-      let existingIndex = cart.findIndex(item => item.id === cartItem.id && item.product_id === cartItem.product_id);
-      
-      if (existingIndex > -1) {
-        cart[existingIndex].qty += qty;
-      } else {
-        cart.push(cartItem);
-      }
-
-      localStorage.setItem('store_cart', JSON.stringify(cart));
-
-      // Trigger standard cart update event
-      window.dispatchEvent(new Event('cart:updated'));
-      window.dispatchEvent(new CustomEvent('cart-updated', { detail: { cart: cart } }));
-
-      // If existing window.renderCart function is defined, invoke it
-      if (typeof window.renderCart === 'function') {
-        window.renderCart();
+      if (typeof CartLS !== 'undefined' && CartLS.add) {
+        CartLS.add(cartItem, qty);
       }
 
       // Open mini-cart offcanvas if present
-      const miniCartEl = document.getElementById('offcanvasCart') || document.getElementById('offcanvas__mini_cart');
-      if (miniCartEl && typeof bootstrap !== 'undefined' && bootstrap.Offcanvas) {
+      const miniCartEl = document.getElementById('miniCart');
+      if (miniCartEl && typeof bootstrap !== 'undefined' && bootstrap.Offcanvas && !redirectToCheckout) {
         const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(miniCartEl);
-        if (offcanvas && !redirectToCheckout) {
+        if (offcanvas) {
           offcanvas.show();
         }
       }
 
       if (redirectToCheckout) {
-        window.location.href = "{{ route('checkout') }}";
+        const CHECKOUT_URL = "{{ route('checkout') }}";
+        if (window.__LOGGED_IN__) {
+          window.location.href = CHECKOUT_URL;
+        } else {
+          const authModal = document.getElementById('authModal');
+          if (authModal && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            bootstrap.Modal.getOrCreateInstance(authModal).show();
+          } else {
+            window.location.href = "{{ route('store.login.show') }}";
+          }
+        }
       } else {
-        // Show temporary success feedback
+        // Visual button feedback
         if (btnAddToCart) {
           const origHtml = btnAddToCart.innerHTML;
-          btnAddToCart.innerHTML = '<i class="bi bi-check-lg fs-5"></i> Added to Cart!';
+          btnAddToCart.innerHTML = '<i class="bi bi-check2-circle fs-5"></i> Added to Cart!';
           btnAddToCart.classList.remove('btn-primary');
           btnAddToCart.classList.add('btn-success');
           setTimeout(() => {
             btnAddToCart.innerHTML = origHtml;
             btnAddToCart.classList.remove('btn-success');
             btnAddToCart.classList.add('btn-primary');
-          }, 1500);
+          }, 1200);
         }
       }
     } catch(err) {
-      console.error("Failed to update cart:", err);
+      console.error("Failed to add to CartLS:", err);
     }
   }
 
