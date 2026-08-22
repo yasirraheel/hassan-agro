@@ -36,9 +36,9 @@
   $detailUrl = route('store.product.show', $p->code ?: $p->id);
 @endphp
 <div class="card product-card border-0 rounded-4 shadow-sm h-100">
-  <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden">
-    <a href="{{ $detailUrl }}" class="d-block w-100 h-100 text-decoration-none position-absolute top-0 start-0" style="z-index: 2;" title="{{ $p->name }}">
-      <img src="{{ $imgUrl }}" class="img-cover w-100 h-100" alt="{{ $p->name }}" style="cursor: pointer;">
+  <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden bg-light">
+    <a href="{{ $detailUrl }}" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none position-absolute top-0 start-0 p-2" style="z-index: 2;" title="{{ $p->name }}">
+      <img src="{{ $imgUrl }}" class="img-fluid object-fit-contain w-100 h-100" alt="{{ $p->name }}" style="cursor: pointer; max-height: 100%;">
     </a>
 
     <div class="icon-stack" style="z-index: 4;">
