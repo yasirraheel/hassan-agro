@@ -188,21 +188,23 @@
               </div>
             @endif
 
-            {{-- Quantity Stepper & Stock --}}
-            <div class="mb-4">
-              <label class="form-label fw-bold text-dark">Quantity:</label>
-              <div class="d-flex align-items-center gap-3">
-                <div class="input-group" style="width: 140px;">
-                  <button class="btn btn-outline-secondary px-3" type="button" id="btnQtyMinus"><i class="bi bi-dash"></i></button>
-                  <input type="number" id="inputProductQty" class="form-control text-center fw-bold fs-6 qty-no-spinners" value="1" min="1" max="999" style="min-width: 48px;">
-                  <button class="btn btn-outline-secondary px-3" type="button" id="btnQtyPlus"><i class="bi bi-plus"></i></button>
-                </div>
-                <div class="small text-muted" id="stockStatusText">
-                  @if($product->weight > 0)
-                    <span class="me-2"><i class="bi bi-box-seam me-1"></i>Packaging Wt: <strong>{{ (float)$product->weight }}g</strong></span>
-                  @endif
+            {{-- Quantity Stepper & Packaging Weight Row --}}
+            <div class="row g-3 align-items-center mb-4">
+              <div class="col-auto">
+                <label class="form-label fw-bold text-dark mb-1 d-block">Quantity:</label>
+                <div class="input-group flex-nowrap shadow-sm rounded-pill overflow-hidden border" style="width: 135px;">
+                  <button class="btn btn-light px-3 border-0" type="button" id="btnQtyMinus"><i class="bi bi-dash-lg"></i></button>
+                  <input type="number" id="inputProductQty" class="form-control text-center fw-bold fs-6 qty-no-spinners border-0 bg-white p-0" value="1" min="1" max="999" style="width: 45px;">
+                  <button class="btn btn-light px-3 border-0" type="button" id="btnQtyPlus"><i class="bi bi-plus-lg"></i></button>
                 </div>
               </div>
+              @if($product->weight > 0)
+                <div class="col-auto align-self-end pb-1">
+                  <div class="p-2 px-3 bg-light rounded-pill border text-muted small d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-box-seam text-primary"></i> Packaging Wt: <strong class="text-dark">{{ (float)$product->weight }}g</strong>
+                  </div>
+                </div>
+              @endif
             </div>
 
             {{-- Action Buttons (Add to Cart, Buy Now, WhatsApp Inquiry) --}}
