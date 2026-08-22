@@ -35,40 +35,41 @@
   }
   $detailUrl = route('store.product.show', $p->code ?: $p->id);
 @endphp
-<div class="card product-card border-0 rounded-4 shadow-sm h-100">
-  <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden bg-light" 
-       onclick="window.location.href='{{ $detailUrl }}';" 
-       style="cursor: pointer;">
-    <a href="{{ $detailUrl }}" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none position-absolute top-0 start-0 p-2" style="z-index: 2;" title="{{ $p->name }}">
-      <img src="{{ $imgUrl }}" class="img-fluid object-fit-contain w-100 h-100" alt="{{ $p->name }}" style="cursor: pointer; max-height: 100%;">
-    </a>
-
-    <div class="icon-stack" style="z-index: 4;" onclick="event.stopPropagation();">
-      <a href="{{ $detailUrl }}"
-         class="btn btn-light btn-sm rounded-circle shadow position-absolute top-0 end-0 m-2"
-         title="View Details">
-        <i class="bi bi-eye"></i>
-      </a>
-    </div>
-
-    <div class="media-gradient" style="pointer-events: none; z-index: 1;"></div>
-  </div>
-
-  <div class="card-body p-3" onclick="window.location.href='{{ $detailUrl }}';" style="cursor: pointer;">
-    <h6 class="product-title text-truncate mb-1" title="{{ $p->name }}">
-      <a href="{{ $detailUrl }}" class="text-reset text-decoration-none fw-semibold">{{ $p->name }}</a>
-    </h6>
-    <div class="product-price fw-bold">
-      {{ $currency }}{{ number_format($minPrice, 2, '.', ',') }}
-    </div>
-    @if($availabilityLabel !== null)
-      <div class="small mt-1 {{ $isAvailable ? 'text-success' : 'text-danger' }}">
-        {{ $availabilityLabel }}
+<div class="card product-card border-0 rounded-4 shadow-sm h-100 position-relative">
+  {{-- The Main Clickable Anchor covering Media & Card Body --}}
+  <a href="{{ $detailUrl }}" class="product-card-link text-decoration-none text-reset d-flex flex-column h-100" style="cursor: pointer;">
+    <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden bg-light">
+      <div class="d-flex align-items-center justify-content-center w-100 h-100 p-2">
+        <img src="{{ $imgUrl }}" class="img-fluid object-fit-contain w-100 h-100" alt="{{ $p->name }}" style="max-height: 100%;">
       </div>
-    @endif
+    </div>
+
+    <div class="card-body p-3">
+      <h6 class="product-title text-truncate mb-1 fw-semibold text-dark" title="{{ $p->name }}">
+        {{ $p->name }}
+      </h6>
+      <div class="product-price fw-bold text-dark">
+        {{ $currency }}{{ number_format($minPrice, 2, '.', ',') }}
+      </div>
+      @if($availabilityLabel !== null)
+        <div class="small mt-1 {{ $isAvailable ? 'text-success' : 'text-danger' }}">
+          {{ $availabilityLabel }}
+        </div>
+      @endif
+    </div>
+  </a>
+
+  {{-- Top Right Eye Action Button --}}
+  <div class="icon-stack position-absolute top-0 end-0 m-2" style="z-index: 10;">
+    <a href="{{ $detailUrl }}"
+       class="btn btn-light btn-sm rounded-circle shadow"
+       title="View Details">
+      <i class="bi bi-eye"></i>
+    </a>
   </div>
 
-  <div class="card-footer bg-white border-0 pt-0 pb-3 px-3" onclick="event.stopPropagation();">
+  {{-- Bottom Footer with Add to Cart --}}
+  <div class="card-footer bg-white border-0 pt-0 pb-3 px-3 position-relative" style="z-index: 10;">
     <div class="d-grid">
       <button type="button"
               class="btn btn-sm btn-primary w-100 js-add-to-cart {{ !$isAvailable ? 'disabled' : '' }}"
