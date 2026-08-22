@@ -348,6 +348,31 @@ class StoreFrontController extends Controller
         }
         $this->attachStockToProducts($products, $s->default_warehouse_id);
 
+        $currency = $s->currency_code ?? '$';
+
+        if ($request->ajax() || $request->header('X-Requested-With') === 'XMLHttpRequest' || $request->has('ajax')) {
+            $gridHtml = view('store.partials.shop-product-grid', [
+                's' => $s,
+                'products' => $products,
+                'categories' => $categories,
+                'collections' => $collections,
+                'q' => $q,
+                'cat' => $cat,
+                'collection' => $coll,
+                'min' => $minPrice,
+                'max' => $maxPrice,
+                'sort' => $sort,
+                'currency' => $currency,
+            ])->render();
+
+            return response()->json([
+                'html' => $gridHtml,
+                'total' => $products->total(),
+                'total_text' => trans_choice('messages.products', $products->total(), ['count' => $products->total()]),
+                'has_filters' => filled($q) || filled($cat) || filled($coll) || filled($minPrice) || filled($maxPrice),
+            ]);
+        }
+
         return view('store.shop', [
             's' => $s,
             'products' => $products,
@@ -359,6 +384,7 @@ class StoreFrontController extends Controller
             'max' => $maxPrice,
             'sort' => $sort,
             'collection' => $coll,
+            'currency' => $currency,
         ]);
     }
 
