@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="favPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="favGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="36" fill="url(#favPrimary)" />
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="none" stroke="url(#favGold)" stroke-width="3" opacity="0.9" />
+  <circle cx="64" cy="64" r="46" fill="#FFFFFF" />
+
+  <!-- Flask Outline -->
+  <path d="M58 38 L70 38 L70 50 L82 70 C85 75 82 82 76 82 L52 82 C46 82 43 75 46 70 L58 50 Z" fill="none" stroke="#047857" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M50 72 L78 72 C75 78 71 80 64 80 C57 80 53 78 50 72 Z" fill="url(#favPrimary)" opacity="0.8" />
+
+  <!-- Plant Sprout -->
+  <path d="M64 48 C60 36 48 34 44 40 C40 48 52 56 64 60 C76 56 88 48 84 40 C80 34 68 36 64 48 Z" fill="url(#favPrimary)" />
+  <path d="M64 32 L64 60" stroke="url(#favGold)" stroke-width="2.5" stroke-linecap="round" />
+</svg>

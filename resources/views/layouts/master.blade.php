@@ -6,9 +6,20 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <link rel="stylesheet" href="/css/master.css">
-    <link rel="icon" href="{{ asset('images/' . ($app_settings->favicon ?? 'favicon.ico')) }}">
-    <title>{{ $app_settings->app_name ?? 'Stocky | Ultimate Inventory With POS' }}</title>
+    <link rel="icon" href="{{ asset('images/' . ($app_settings->favicon ?? 'favicon.svg')) }}">
+    <title>{{ $app_settings->app_name ?? 'Hassan Agro Chemicals | POS & Inventory' }}</title>
 
+    <script>
+      // Immediate theme initialization to prevent flash of unstyled theme
+      (function() {
+        try {
+          var isDark = localStorage.getItem('theme_dark') === 'true';
+          if (isDark) {
+            document.documentElement.classList.add('dark-theme');
+          }
+        } catch(e) {}
+      })();
+    </script>
   </head>
 
   <body class="text-left">
@@ -22,7 +33,7 @@
     <!-- built files will be auto injected -->
     <div class="loading_wrap" id="loading_wrap">
       <div class="loader_logo">
-      <img src="{{ asset('images/' . ($app_settings->logo ?? 'logo.png')) }}" class="" alt="logo" />
+      <img src="{{ asset('images/' . ($app_settings->logo ?? 'logo.svg')) }}" class="" alt="logo" />
 
       </div>
 
@@ -33,6 +44,67 @@
 
     </div>
 
+    <script>
+      // Dark Mode & Layout Persistence Sync
+      (function() {
+        function syncTheme() {
+          try {
+            var isDark = localStorage.getItem('theme_dark') === 'true';
+            if (isDark) {
+              document.body.classList.add('dark-theme');
+              document.documentElement.classList.add('dark-theme');
+            } else {
+              document.body.classList.remove('dark-theme');
+              document.documentElement.classList.remove('dark-theme');
+            }
+          } catch(e) {}
+        }
+
+        // Apply immediately
+        syncTheme();
+
+        // Listen for Customizer changes (checkbox / switch)
+        document.addEventListener('change', function(e) {
+          var switchParent = e.target.closest('.customizer');
+          if (switchParent) {
+            setTimeout(function() {
+              var isDark = document.body.classList.contains('dark-theme') || (e.target.checked && e.target.closest('.switch'));
+              localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
+              syncTheme();
+            }, 50);
+          }
+        }, true);
+
+        // Click handler for theme toggle
+        document.addEventListener('click', function(e) {
+          var sw = e.target.closest('.customizer .switch, .customizer .slider, .customizer input[type="checkbox"]');
+          if (sw) {
+            setTimeout(function() {
+              var chk = document.querySelector('.customizer input[type="checkbox"]');
+              var isDark = chk ? chk.checked : document.body.classList.contains('dark-theme');
+              localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
+              syncTheme();
+            }, 60);
+          }
+        }, true);
+
+        // MutationObserver to watch body class changes and persist them
+        if (typeof MutationObserver !== 'undefined') {
+          var observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(m) {
+              if (m.attributeName === 'class') {
+                var isDark = document.body.classList.contains('dark-theme');
+                localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
+              }
+            });
+          });
+          observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        window.addEventListener('load', syncTheme);
+        document.addEventListener('DOMContentLoaded', syncTheme);
+      })();
+    </script>
 
     <script src="/js/main.min.js?v=5.5&v={{ time() }}"></script>
 
