@@ -138,7 +138,7 @@
     <div class="container">
       <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ route('store.index') }}">
         @if(!empty($s->logo_path))
-          <img src="{{ $assetPath($s->logo_path) }}" alt="{{ $s->store_name ?? __('messages.Store') }}" height="32" class="me-2">
+          <img src="{{ $assetPath($s->logo_path) }}" alt="{{ $s->store_name ?? __('messages.Store') }}" height="38" width="38" class="me-2 rounded-circle" style="object-fit: contain;">
         @endif
         <span class="text-primary">{{ $s->store_name ?? __('messages.Store') }}</span>
       </a>
