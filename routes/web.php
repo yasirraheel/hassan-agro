@@ -65,6 +65,7 @@ if ($installed === true) {
 
             Route::get('/', [StoreFrontController::class, 'index'])->name('store.index');
             Route::get('/shop', [StoreFrontController::class, 'shop'])->name('store.shop');
+            Route::get('/product/{identifier}', [StoreFrontController::class, 'productDetail'])->name('store.product.show');
             Route::get('/contact', [StoreFrontController::class, 'contact'])->name('store.contact');
             Route::post('/contact', [StoreFrontController::class, 'sendContact'])->name('store.contact.send');
             Route::post('/store/orders', [CheckoutController::class, 'store'])->name('store.orders.store');

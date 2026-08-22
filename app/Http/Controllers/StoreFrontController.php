@@ -361,7 +361,118 @@ class StoreFrontController extends Controller
             'collection' => $coll,
         ]);
     }
- 
+
+    /**
+     * Dedicated Product Detail Page
+     */
+    public function productDetail(Request $request, $identifier)
+    {
+        $s = StoreSetting::firstOrFail();
+
+        // 1) Find product by code, id, or name
+        $product = Product::query()
+            ->where('deleted_at', '=', null)
+            ->where('is_active', 1)
+            ->where('hide_from_online_store', 0)
+            ->where(function ($q) use ($identifier) {
+                $q->where('code', $identifier)
+                  ->orWhere('id', is_numeric($identifier) ? (int) $identifier : 0)
+                  ->orWhere('name', 'like', str_replace(['-', '_'], ' ', $identifier));
+            })
+            ->with(['variants', 'category', 'brand', 'unit'])
+            ->first();
+
+        if (! $product) {
+            $all = Product::where('deleted_at', null)->where('is_active', 1)->get();
+            $cleanIdent = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', (string)$identifier));
+            $product = $all->first(function ($p) use ($cleanIdent) {
+                return strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $p->name)) === $cleanIdent
+                    || strtolower(preg_replace('/[^a-zA-Z0-9]/', '', (string)$p->code)) === $cleanIdent;
+            });
+        }
+
+        if (! $product) {
+            abort(404, __('Product not found'));
+        }
+
+        // 2) Compute display price for product & variants
+        $defaultTaxRate = (float) ($s->default_tax_rate ?? 0);
+        $taxRate = is_numeric($product->TaxNet) ? (float) $product->TaxNet : $defaultTaxRate;
+        $discVal = is_numeric($product->discount) ? (float) $product->discount : 0.0;
+        $isPercent = (string) $product->discount_method === '1';
+        $isInclusive = (string) $product->tax_method === '2';
+
+        $basePrice = (float) $product->price;
+        if ($product->variants && $product->variants->isNotEmpty()) {
+            $minV = $product->variants->min('price');
+            if ($minV !== null) {
+                $basePrice = (float) $minV;
+            }
+        }
+
+        $afterDisc = $discVal > 0 
+            ? ($isPercent ? ($basePrice - ($basePrice * $discVal / 100)) : ($basePrice - min($discVal, $basePrice)))
+            : $basePrice;
+        $afterDisc = max(0, $afterDisc);
+
+        $finalPrice = (! $isInclusive && $taxRate > 0)
+            ? ($afterDisc * (1 + $taxRate / 100))
+            : $afterDisc;
+
+        $product->display_price = round($finalPrice, 2);
+
+        // Variant display prices
+        if ($product->relationLoaded('variants') && $product->variants) {
+            foreach ($product->variants as $v) {
+                $vp = (float) ($v->price ?? 0);
+                if ($discVal > 0) {
+                    $vp = $isPercent ? ($vp - ($vp * $discVal / 100)) : ($vp - min($discVal, $vp));
+                    $vp = max(0, $vp);
+                }
+                if (! $isInclusive && $taxRate > 0) {
+                    $vp = $vp * (1 + $taxRate / 100);
+                }
+                $v->display_price = round($vp, 2);
+            }
+        }
+
+        // Attach stock
+        $this->attachStockToProducts(collect([$product]), $s->default_warehouse_id);
+
+        // 3) Load Related Products (same category, up to 4)
+        $relatedProducts = Product::query()
+            ->where('deleted_at', null)
+            ->where('is_active', 1)
+            ->where('hide_from_online_store', 0)
+            ->where('id', '!=', $product->id)
+            ->when($product->category_id, fn($q) => $q->where('category_id', $product->category_id))
+            ->with(['variants:id,product_id,name,price,image'])
+            ->take(4)
+            ->get();
+
+        foreach ($relatedProducts as $rp) {
+            $rpTax = is_numeric($rp->TaxNet) ? (float) $rp->TaxNet : $defaultTaxRate;
+            $rpDisc = is_numeric($rp->discount) ? (float) $rp->discount : 0.0;
+            $rpIsPct = (string) $rp->discount_method === '1';
+            $rpIsInc = (string) $rp->tax_method === '2';
+            $rpBase = (float) $rp->price;
+            if ($rp->variants && $rp->variants->isNotEmpty()) {
+                $rpMinV = $rp->variants->min('price');
+                if ($rpMinV !== null) $rpBase = (float) $rpMinV;
+            }
+            $rpAfter = $rpDisc > 0 ? ($rpIsPct ? ($rpBase - ($rpBase * $rpDisc / 100)) : ($rpBase - min($rpDisc, $rpBase))) : $rpBase;
+            $rpFinal = (! $rpIsInc && $rpTax > 0) ? ($rpAfter * (1 + $rpTax / 100)) : $rpAfter;
+            $rp->display_price = round(max(0, $rpFinal), 2);
+        }
+        $this->attachStockToProducts($relatedProducts, $s->default_warehouse_id);
+
+        return view('store.product-detail', [
+            's' => $s,
+            'product' => $product,
+            'relatedProducts' => $relatedProducts,
+            'currency' => $s->currency_code ?? 'Rs ',
+        ]);
+    }
 
     public function contact()
     {

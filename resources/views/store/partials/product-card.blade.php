@@ -33,27 +33,21 @@
       $availabilityLabel = $isAvailable ? __('messages.InStock') : __('messages.OutOfStock');
     }
   }
+  $detailUrl = route('store.product.show', $p->code ?: $p->id);
 @endphp
 <div class="card product-card border-0 rounded-4 shadow-sm h-100">
   <div class="product-media ratio ratio-1x1 position-relative rounded-top-4 overflow-hidden">
-    <img src="{{ $imgUrl }}" class="img-cover" alt="{{ $p->name }}">
+    <a href="{{ $detailUrl }}" class="d-block w-100 h-100 text-decoration-none">
+      <img src="{{ $imgUrl }}" class="img-cover" alt="{{ $p->name }}">
+    </a>
 
     <div class="icon-stack">
-      <button type="button"
-              class="btn btn-light btn-sm rounded-circle shadow position-absolute top-0 end-0 m-2 js-quick-view"
-              title="{{ __('messages.QuickView') }}"
-              style="z-index:3"
-              data-id="{{ $p->id }}"
-              data-slug="{{ $productSlug }}"
-              data-name="{{ e($p->name) }}"
-              data-price="{{ number_format($minPrice, 2, '.', '') }}"
-              data-image="{{ $imgUrl }}"
-              data-currency="{{ $currency }}"
-              data-description="{{ e($descShort) }}"
-              data-stock="{{ $productStock !== null ? $productStock : '' }}"
-              data-variants='@json($variantPayload)'>
+      <a href="{{ $detailUrl }}"
+         class="btn btn-light btn-sm rounded-circle shadow position-absolute top-0 end-0 m-2"
+         title="View Details"
+         style="z-index:3">
         <i class="bi bi-eye"></i>
-      </button>
+      </a>
     </div>
 
     <div class="media-gradient"></div>
@@ -61,7 +55,7 @@
 
   <div class="card-body p-3">
     <h6 class="product-title text-truncate mb-1" title="{{ $p->name }}">
-      <span class="text-reset text-decoration-none">{{ $p->name }}</span>
+      <a href="{{ $detailUrl }}" class="text-reset text-decoration-none fw-semibold">{{ $p->name }}</a>
     </h6>
     <div class="product-price fw-bold">
       {{ $currency }}{{ number_format($minPrice, 2, '.', ',') }}
