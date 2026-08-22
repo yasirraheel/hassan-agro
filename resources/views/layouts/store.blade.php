@@ -232,27 +232,52 @@
   <footer class="pt-5 bg-dark text-light mt-5">
     <div class="container">
       <div class="row g-4">
-        <div class="col-md-4">
-          <h5>{{ $s->store_name ?? __('messages.Store') }}</h5>
-          <p class="small">{{ $s->footer_text ?? __('messages.FooterAbout') }}</p>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="fw-bold mb-3 text-white">{{ $s->store_name ?? __('messages.Store') }}</h5>
+          <p class="small text-muted mb-3">{{ $s->footer_text ?? __('messages.FooterAbout') }}</p>
+          
+          <div class="d-flex flex-column gap-2 small text-light text-opacity-75">
+            @if(!empty($s->contact_address))
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-geo-alt-fill text-primary mt-1"></i>
+                <span>{{ $s->contact_address }}</span>
+              </div>
+            @endif
+            @if(!empty($s->contact_phone))
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-telephone-fill text-primary"></i>
+                <a href="tel:{{ preg_replace('/\s+/', '', $s->contact_phone) }}" class="link-light text-opacity-75 text-decoration-none">{{ $s->contact_phone }}</a>
+              </div>
+            @endif
+            @if(!empty($s->contact_email))
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-envelope-fill text-primary"></i>
+                <a href="mailto:{{ $s->contact_email }}" class="link-light text-opacity-75 text-decoration-none">{{ $s->contact_email }}</a>
+              </div>
+            @endif
+          </div>
         </div>
 
-        <div class="col-6 col-md-2">
-          <h6>{{ __('messages.Shop') }}</h6>
-          <ul class="list-unstyled small">
-            <li><a class="link-light text-decoration-none" href="{{ route('store.shop') }}">{{ __('messages.AllProducts') }}</a></li>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h6 class="fw-bold text-white mb-3">{{ __('messages.Shop') }}</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a class="link-light text-opacity-75 text-decoration-none" href="{{ route('store.shop') }}">{{ __('messages.AllProducts') }}</a></li>
+            <li><a class="link-light text-opacity-75 text-decoration-none" href="{{ route('store.cart') }}">{{ __('messages.Cart') }}</a></li>
           </ul>
         </div>
 
-        <div class="col-6 col-md-2">
-          <h6>{{ __('messages.Support') }}</h6>
-          <ul class="list-unstyled small">
-            <li><a class="link-light text-decoration-none" href="{{ route('store.contact') }}">{{ __('messages.ContactUs') }}</a></li>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h6 class="fw-bold text-white mb-3">{{ __('messages.Support') }}</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a class="link-light text-opacity-75 text-decoration-none" href="{{ route('store.contact') }}">{{ __('messages.ContactUs') }}</a></li>
+            @if(!empty($s->contact_phone))
+              <li><a class="link-light text-opacity-75 text-decoration-none" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $s->contact_phone) }}" target="_blank"><i class="bi bi-whatsapp text-success me-1"></i>WhatsApp</a></li>
+            @endif
           </ul>
         </div>
 
-       <div class="col-md-4">
-          <h6>{{ __('messages.FollowUs') }}</h6>
+        <div class="col-lg-4 col-md-12">
+          <h6 class="fw-bold text-white mb-3">{{ __('messages.FollowUs') }}</h6>
           <div class="d-flex gap-2">
             @php
               $iconMap = [

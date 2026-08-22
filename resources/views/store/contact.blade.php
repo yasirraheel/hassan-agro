@@ -2,19 +2,22 @@
 
 @section('content')
 @php
-  $title   = __('messages.ContactUs');
-  $email   = $s->contact_email ?? '';
-  $phone   = $s->contact_phone ?? '';
-  $address = $s->contact_address ?? '';
   use App\Models\StoreSetting;
-  $s = $s ?? StoreSetting::first();
+  use App\Models\Setting;
+  $s   = $s ?? StoreSetting::first();
+  $sys = Setting::first();
+
+  $title   = __('messages.ContactUs');
+  $email   = !empty($s->contact_email) ? $s->contact_email : ($sys->email ?? '');
+  $phone   = !empty($s->contact_phone) ? $s->contact_phone : ($sys->CompanyPhone ?? '');
+  $address = !empty($s->contact_address) ? $s->contact_address : ($sys->CompanyAdress ?? '');
 @endphp
 
 <section class="py-4 border-bottom" style="background:linear-gradient(90deg,var(--brand, #6c5ce7),var(--brand-2,#00c2ff));">
   <div class="container text-white">
-    <div class="d-flex align-items-center justify-content-between flex-wrap">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
       <div>
-        <h1 class="h3 mb-1">{{ $title }}</h1>
+        <h1 class="h3 mb-1 fw-bold">{{ $title }}</h1>
         <div class="opacity-75">{{ __('messages.WeLoveToHearFromYou') }}</div>
       </div>
       <nav aria-label="breadcrumb" class="mt-2 mt-md-0">
@@ -29,50 +32,52 @@
   </div>
 </section>
 
-<section class="py-5">
+<section class="py-5 bg-light bg-opacity-50">
   <div class="container">
     <div class="row g-4">
       {{-- Contact info --}}
       <div class="col-lg-4">
-        <div class="card border-0 shadow-sm h-100">
-          <div class="card-body">
-            <h5 class="card-title mb-3">{{ __('messages.ContactInformation') }}</h5>
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold mb-4 text-dark"><i class="bi bi-info-circle-fill text-primary me-2"></i>{{ __('messages.ContactInformation') }}</h5>
 
-            <div class="d-flex align-items-start mb-3">
-              <span class="me-3 btn btn-light btn-sm rounded-circle"><i class="bi bi-envelope"></i></span>
-              <div>
-                <div class="small text-muted">{{ __('messages.Email') }}</div>
-                @if($email)
-                  <a href="mailto:{{ $email }}">{{ $email }}</a>
-                @else
-                  <span class="text-muted">{{ __('messages.NotProvided') }}</span>
-                @endif
+            @if($address)
+              <div class="d-flex align-items-start mb-4">
+                <span class="me-3 btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;"><i class="bi bi-geo-alt-fill fs-6"></i></span>
+                <div>
+                  <div class="small fw-semibold text-muted text-uppercase">{{ __('messages.Address') }}</div>
+                  <div class="fw-medium text-dark mt-1">{{ $address }}</div>
+                </div>
               </div>
-            </div>
+            @endif
 
-            <div class="d-flex align-items-start mb-3">
-              <span class="me-3 btn btn-light btn-sm rounded-circle"><i class="bi bi-telephone"></i></span>
-              <div>
-                <div class="small text-muted">{{ __('messages.Phone') }}</div>
-                @if($phone)
-                  <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}">{{ $phone }}</a>
-                @else
-                  <span class="text-muted">{{ __('messages.NotProvided') }}</span>
-                @endif
+            @if($phone)
+              <div class="d-flex align-items-start mb-4">
+                <span class="me-3 btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;"><i class="bi bi-telephone-fill fs-6"></i></span>
+                <div>
+                  <div class="small fw-semibold text-muted text-uppercase">{{ __('messages.Phone') }}</div>
+                  <div class="mt-1"><a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="text-dark text-decoration-none fw-medium">{{ $phone }}</a></div>
+                </div>
               </div>
-            </div>
+            @endif
 
-            <div class="d-flex align-items-start">
-              <span class="me-3 btn btn-light btn-sm rounded-circle"><i class="bi bi-geo-alt"></i></span>
-              <div>
-                <div class="small text-muted">{{ __('messages.Address') }}</div>
-                @if($address)
-                  <div>{{ $address }}</div>
-                @else
-                  <span class="text-muted">{{ __('messages.NotProvided') }}</span>
-                @endif
+            @if($email)
+              <div class="d-flex align-items-start mb-4">
+                <span class="me-3 btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;"><i class="bi bi-envelope-fill fs-6"></i></span>
+                <div>
+                  <div class="small fw-semibold text-muted text-uppercase">{{ __('messages.Email') }}</div>
+                  <div class="mt-1"><a href="mailto:{{ $email }}" class="text-dark text-decoration-none fw-medium">{{ $email }}</a></div>
+                </div>
               </div>
-            </div>
+            @endif
+
+            @if($phone)
+              <div class="pt-3 border-top">
+                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $phone) }}" target="_blank" class="btn btn-success w-100 rounded-pill shadow-sm d-flex align-items-center justify-content-center gap-2">
+                  <i class="bi bi-whatsapp fs-5"></i> Chat on WhatsApp
+                </a>
+              </div>
+            @endif
           </div>
         </div>
       </div>
