@@ -219,13 +219,70 @@ class StoreFrontController extends Controller
             $b->image_url = asset($b->image ?: 'images/brands/no-image.png');
         }
 
-        $categories = Category::orderBy('name')->get();
+        // 5) Featured Best-Sellers & Latest Arrivals for Homepage
+        $baseFeaturedQuery = Product::query()
+            ->whereNull('products.deleted_at')
+            ->where('products.is_active', 1)
+            ->where('products.hide_from_online_store', 0)
+            ->with(['variants:id,product_id,name,price,image'])
+            ->leftJoinSub($minVariantSub, 'pvmin', function ($join) {
+                $join->on('pvmin.product_id', '=', 'products.id');
+            })
+            ->addSelect(
+                'products.*',
+                DB::raw("$baseExpr AS base_price"),
+                DB::raw("$afterDiscountExpr AS after_discount"),
+                DB::raw("$finalExpr AS final_display_price")
+            );
+
+        $featuredProducts = (clone $baseFeaturedQuery)
+            ->orderBy('products.created_at', 'desc')
+            ->take(8)
+            ->get();
+
+        $latestProducts = (clone $baseFeaturedQuery)
+            ->orderBy('products.id', 'desc')
+            ->take(8)
+            ->get();
+
+        foreach ($featuredProducts as $p) {
+            $p->display_price = (float) ($p->final_display_price ?? $p->price ?? 0);
+        }
+        foreach ($latestProducts as $p) {
+            $p->display_price = (float) ($p->final_display_price ?? $p->price ?? 0);
+        }
+        $this->attachStockToProducts($featuredProducts, $s->default_warehouse_id);
+        $this->attachStockToProducts($latestProducts, $s->default_warehouse_id);
+
+        // 6) Categories with counts and top products for showcases
+        $categories = Category::withCount(['products' => function ($q) {
+            $q->where('is_active', 1)->where('hide_from_online_store', 0);
+        }])->orderBy('name')->get();
+
+        $categoryProducts = [];
+        foreach ($categories as $cat) {
+            if ($cat->products_count > 0) {
+                $catProds = (clone $baseFeaturedQuery)
+                    ->where('products.category_id', $cat->id)
+                    ->orderBy('products.created_at', 'desc')
+                    ->take(8)
+                    ->get();
+                foreach ($catProds as $p) {
+                    $p->display_price = (float) ($p->final_display_price ?? $p->price ?? 0);
+                }
+                $this->attachStockToProducts($catProds, $s->default_warehouse_id);
+                $categoryProducts[$cat->id] = $catProds;
+            }
+        }
 
         $viewData = [
             's' => $s,
             'blocks' => $blocks,
             'categories' => $categories,
             'banners' => $banners,
+            'featuredProducts' => $featuredProducts,
+            'latestProducts' => $latestProducts,
+            'categoryProducts' => $categoryProducts,
         ];
 
         return view('store.index', $viewData);
