@@ -77,16 +77,16 @@
             <div class="main-image-container ratio ratio-1x1 rounded-4 overflow-hidden shadow-sm border bg-light d-flex align-items-center justify-content-center mb-3">
               <img id="mainProductImage" src="{{ $primaryImg }}" class="img-fluid object-fit-contain p-3" alt="{{ $product->name }}" style="max-height: 480px; transition: transform 0.3s ease;">
               
-              {{-- Badges --}}
-              <div class="position-absolute top-0 start-0 m-3 d-flex flex-column gap-2" style="z-index: 5;">
+              {{-- Corner Badges --}}
+              <div class="position-absolute top-0 start-0 m-3 d-flex flex-column align-items-start gap-2 pointer-events-none" style="z-index: 5; width: auto !important; height: auto !important;">
                 @if($isAvailable)
-                  <span class="badge bg-success bg-opacity-90 px-3 py-2 rounded-pill shadow-sm"><i class="bi bi-check-circle me-1"></i>{{ $availabilityLabel }}</span>
+                  <span class="badge bg-success bg-opacity-90 px-3 py-2 rounded-pill shadow-sm text-nowrap"><i class="bi bi-check-circle me-1"></i>{{ $availabilityLabel }}</span>
                 @else
-                  <span class="badge bg-danger bg-opacity-90 px-3 py-2 rounded-pill shadow-sm"><i class="bi bi-x-circle me-1"></i>{{ __('messages.OutOfStock') }}</span>
+                  <span class="badge bg-danger bg-opacity-90 px-3 py-2 rounded-pill shadow-sm text-nowrap"><i class="bi bi-x-circle me-1"></i>{{ __('messages.OutOfStock') }}</span>
                 @endif
 
                 @if(!empty($product->discount) && (float)$product->discount > 0)
-                  <span class="badge bg-warning text-dark px-3 py-2 rounded-pill shadow-sm fw-bold">
+                  <span class="badge bg-warning text-dark px-3 py-2 rounded-pill shadow-sm fw-bold text-nowrap">
                     <i class="bi bi-tag-fill me-1"></i>
                     @if((string)$product->discount_method === '1')
                       -{{ (float)$product->discount }}% OFF
