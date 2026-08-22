@@ -271,7 +271,7 @@
           <h6 class="fw-bold text-white mb-3">{{ __('messages.Shop') }}</h6>
           <ul class="list-unstyled small d-flex flex-column gap-2">
             <li><a class="link-light text-opacity-75 text-decoration-none" href="{{ route('store.shop') }}">{{ __('messages.AllProducts') }}</a></li>
-            <li><a class="link-light text-opacity-75 text-decoration-none" href="{{ route('store.cart') }}">{{ __('messages.Cart') }}</a></li>
+            <li><a class="link-light text-opacity-75 text-decoration-none" href="javascript:void(0)" data-bs-toggle="offcanvas" data-bs-target="#miniCart">{{ __('messages.Cart') }}</a></li>
           </ul>
         </div>
 
