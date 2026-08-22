@@ -4,16 +4,17 @@
 @endphp
 {{-- Applied filter chips --}}
 @if($hasFilters)
-  <div class="d-flex flex-wrap gap-2 mb-3">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-4 p-3 bg-light rounded-4 border shadow-sm">
+    <span class="text-muted small fw-semibold me-1"><i class="bi bi-funnel-fill text-primary me-1"></i>Active Filters:</span>
     @if(filled($q))
-      <a href="{{ route('store.shop', request()->except('q','page')) }}" class="chip">
-        <i class="bi bi-search"></i> "{{ $q }}" <span class="chip-x">×</span>
+      <a href="{{ route('store.shop', request()->except('q','page')) }}" class="badge rounded-pill bg-white text-dark border px-3 py-2 text-decoration-none shadow-sm d-inline-flex align-items-center gap-2">
+        <i class="bi bi-search text-primary"></i> <span>"{{ $q }}"</span> <i class="bi bi-x-circle-fill text-danger fs-6"></i>
       </a>
     @endif
     @if(filled($cat))
       @php $catName = optional($categories->firstWhere('id', $cat))->name ?? $cat; @endphp
-      <a href="{{ route('store.shop', request()->except('category','page')) }}" class="chip">
-        <i class="bi bi-tag"></i> {{ $catName }} <span class="chip-x">×</span>
+      <a href="{{ route('store.shop', request()->except('category','page')) }}" class="badge rounded-pill bg-white text-dark border px-3 py-2 text-decoration-none shadow-sm d-inline-flex align-items-center gap-2">
+        <i class="bi bi-tag-fill text-primary"></i> <span>{{ $catName }}</span> <i class="bi bi-x-circle-fill text-danger fs-6"></i>
       </a>
     @endif
     @if(filled($collection))
@@ -21,22 +22,22 @@
         $coObj  = $collections->first(fn($c) => (string)$c->slug === (string)$collection || (string)$c->id === (string)$collection);
         $coName = $coObj->title ?? $collection;
       @endphp
-      <a href="{{ route('store.shop', request()->except('collection','page')) }}" class="chip">
-        <i class="bi bi-collection"></i> {{ $coName }} <span class="chip-x">×</span>
+      <a href="{{ route('store.shop', request()->except('collection','page')) }}" class="badge rounded-pill bg-white text-dark border px-3 py-2 text-decoration-none shadow-sm d-inline-flex align-items-center gap-2">
+        <i class="bi bi-collection-fill text-primary"></i> <span>{{ $coName }}</span> <i class="bi bi-x-circle-fill text-danger fs-6"></i>
       </a>
     @endif
     @if(filled($min))
-      <a href="{{ route('store.shop', request()->except('min','page')) }}" class="chip">
-        {{ __('messages.Min') }}: {{ $currency }}{{ number_format((float)$min, 2) }} <span class="chip-x">×</span>
+      <a href="{{ route('store.shop', request()->except('min','page')) }}" class="badge rounded-pill bg-white text-dark border px-3 py-2 text-decoration-none shadow-sm d-inline-flex align-items-center gap-2">
+        <span class="text-muted">Min:</span> <span>{{ $currency }}{{ number_format((float)$min, 2) }}</span> <i class="bi bi-x-circle-fill text-danger fs-6"></i>
       </a>
     @endif
     @if(filled($max))
-      <a href="{{ route('store.shop', request()->except('max','page')) }}" class="chip">
-        {{ __('messages.Max') }}: {{ $currency }}{{ number_format((float)$max, 2, '.', ',') }} <span class="chip-x">×</span>
+      <a href="{{ route('store.shop', request()->except('max','page')) }}" class="badge rounded-pill bg-white text-dark border px-3 py-2 text-decoration-none shadow-sm d-inline-flex align-items-center gap-2">
+        <span class="text-muted">Max:</span> <span>{{ $currency }}{{ number_format((float)$max, 2, '.', ',') }}</span> <i class="bi bi-x-circle-fill text-danger fs-6"></i>
       </a>
     @endif
-    <a href="{{ route('store.shop') }}" class="chip chip-reset">
-      <i class="bi bi-x-circle"></i> {{ __('messages.ResetAll') }}
+    <a href="{{ route('store.shop') }}" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 text-decoration-none d-inline-flex align-items-center gap-1 ms-auto">
+      <i class="bi bi-arrow-counterclockwise"></i> {{ __('messages.ResetAll') }}
     </a>
   </div>
 @endif

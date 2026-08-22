@@ -460,13 +460,16 @@
   </script>
 
   <script>
-    window.addEventListener("load", function() {
+    function hidePageLoader() {
       const loader = document.getElementById("page-loader");
-      if (loader) {
+      if (loader && !loader.classList.contains("hidden")) {
         loader.classList.add("hidden");
-        setTimeout(() => loader.style.display = "none", 300);
+        setTimeout(() => { loader.style.display = "none"; }, 250);
       }
-    });
+    }
+    document.addEventListener("DOMContentLoaded", hidePageLoader);
+    window.addEventListener("load", hidePageLoader);
+    setTimeout(hidePageLoader, 600);
   </script>
 
   {{-- LocalStorage cart + offcanvas renderer --}}
