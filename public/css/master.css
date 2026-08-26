@@ -44,3 +44,236 @@
       -webkit-transform: rotate(360deg);
     }
   }
+
+/* ========================================================= */
+/* GLOBAL DARK MODE OVERRIDES (HEADER, SIDEBAR, BARS, MENUS) */
+/* ========================================================= */
+
+html.dark-theme,
+html.dark-theme body,
+body.dark-theme {
+  background-color: #12121e !important;
+  color: #e2e8f0 !important;
+}
+
+/* 1. TOP NAVIGATION (HEADER) */
+html.dark-theme .vertical-top-nav,
+body.dark-theme .vertical-top-nav,
+.dark-theme .vertical-top-nav,
+html.dark-theme .main-header,
+body.dark-theme .main-header,
+.dark-theme .main-header {
+  background: #1a1a2e !important;
+  border-bottom: 1px solid #28283f !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .vertical-top-nav .nav-left,
+body.dark-theme .vertical-top-nav .nav-left,
+html.dark-theme .vertical-top-nav .nav-right,
+body.dark-theme .vertical-top-nav .nav-right,
+html.dark-theme .main-header .header-part-right,
+body.dark-theme .main-header .header-part-right {
+  color: #e2e8f0 !important;
+}
+
+/* Menu Toggle (Hamburger) */
+html.dark-theme .menu-toggle div,
+body.dark-theme .menu-toggle div,
+.dark-theme .menu-toggle div {
+  background: #cbd5e1 !important;
+}
+
+html.dark-theme .menu-toggle:hover div,
+body.dark-theme .menu-toggle:hover div {
+  background: #ffffff !important;
+}
+
+/* Icon Buttons in Header (Sun/Moon, Fullscreen, Globe, Notifications) */
+html.dark-theme .nav-icon-btn,
+body.dark-theme .nav-icon-btn,
+.dark-theme .nav-icon-btn,
+html.dark-theme .main-header .dropdown-toggle-no-caret,
+body.dark-theme .main-header .dropdown-toggle-no-caret,
+html.dark-theme .vertical-top-nav .dropdown-toggle-no-caret,
+body.dark-theme .vertical-top-nav .dropdown-toggle-no-caret {
+  background: #252538 !important;
+  border: 1px solid #363652 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark-theme .nav-icon-btn:hover,
+body.dark-theme .nav-icon-btn:hover,
+.dark-theme .nav-icon-btn:hover,
+html.dark-theme .main-header .dropdown-toggle-no-caret:hover,
+body.dark-theme .main-header .dropdown-toggle-no-caret:hover,
+html.dark-theme .vertical-top-nav .dropdown-toggle-no-caret:hover,
+body.dark-theme .vertical-top-nav .dropdown-toggle-no-caret:hover {
+  background: #363652 !important;
+  border-color: #8b5cf6 !important;
+  color: #ffffff !important;
+}
+
+/* Dropdown Menus in Header */
+html.dark-theme .dropdown-menu,
+body.dark-theme .dropdown-menu,
+.dark-theme .dropdown-menu {
+  background: #1a1a2e !important;
+  border: 1px solid #363652 !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark-theme .dropdown-header,
+body.dark-theme .dropdown-header {
+  border-bottom: 1px solid #28283f !important;
+  color: #94a3b8 !important;
+}
+
+html.dark-theme .dropdown-item,
+body.dark-theme .dropdown-item,
+html.dark-theme .lang-item,
+body.dark-theme .lang-item {
+  color: #cbd5e1 !important;
+}
+
+html.dark-theme .dropdown-item:hover,
+body.dark-theme .dropdown-item:hover,
+html.dark-theme .lang-item:hover,
+body.dark-theme .lang-item:hover {
+  background: #28283f !important;
+  color: #ffffff !important;
+}
+
+/* 2. VERTICAL SIDEBAR (LEFT NAVIGATION) */
+html.dark-theme .vertical-sidebar-wrapper,
+body.dark-theme .vertical-sidebar-wrapper,
+.dark-theme .vertical-sidebar-wrapper,
+html.dark-theme .vertical-sidebar,
+body.dark-theme .vertical-sidebar,
+.dark-theme .vertical-sidebar {
+  background: #161626 !important;
+  border-right: 1px solid #28283f !important;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .vertical-sidebar-header,
+body.dark-theme .vertical-sidebar-header {
+  border-bottom: 1px solid #28283f !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .company-name,
+body.dark-theme .vertical-sidebar-wrapper .company-name {
+  color: #e2e8f0 !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .nav-item .nav-link,
+body.dark-theme .vertical-sidebar-wrapper .nav-item .nav-link {
+  color: #cbd5e1 !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .nav-item .nav-link:hover,
+body.dark-theme .vertical-sidebar-wrapper .nav-item .nav-link:hover {
+  background: #252538 !important;
+  color: #ffffff !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .nav-item.active > .nav-link,
+body.dark-theme .vertical-sidebar-wrapper .nav-item.active > .nav-link {
+  background: linear-gradient(135deg, #663399 0%, #764ba2 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(102, 51, 153, 0.4) !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .submenu,
+body.dark-theme .vertical-sidebar-wrapper .submenu {
+  background: #12121f !important;
+  border-left: 2px solid #363652 !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .submenu-link,
+body.dark-theme .vertical-sidebar-wrapper .submenu-link {
+  color: #94a3b8 !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .submenu-link:hover,
+body.dark-theme .vertical-sidebar-wrapper .submenu-link:hover {
+  background: rgba(102, 51, 153, 0.2) !important;
+  color: #ffffff !important;
+}
+
+html.dark-theme .vertical-sidebar-wrapper .submenu-link.router-link-active,
+body.dark-theme .vertical-sidebar-wrapper .submenu-link.router-link-active {
+  background: rgba(102, 51, 153, 0.35) !important;
+  color: #c084fc !important;
+  font-weight: 600 !important;
+}
+
+/* 3. HORIZONTAL / LARGE SIDEBAR (CLASSIC) */
+html.dark-theme .side-content-wrap,
+body.dark-theme .side-content-wrap,
+html.dark-theme .sidebar-left,
+body.dark-theme .sidebar-left,
+.dark-theme .sidebar-left {
+  background: #161626 !important;
+  border-right: 1px solid #28283f !important;
+}
+
+html.dark-theme .sidebar-left-secondary,
+body.dark-theme .sidebar-left-secondary,
+.dark-theme .sidebar-left-secondary {
+  background: #12121f !important;
+  border-right: 1px solid #28283f !important;
+}
+
+html.dark-theme .navigation-left .nav-item,
+body.dark-theme .navigation-left .nav-item {
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid #28283f !important;
+}
+
+html.dark-theme .navigation-left .nav-item .nav-item-hold,
+body.dark-theme .navigation-left .nav-item .nav-item-hold {
+  color: #cbd5e1 !important;
+}
+
+html.dark-theme .navigation-left .nav-item.active .nav-item-hold,
+body.dark-theme .navigation-left .nav-item.active .nav-item-hold {
+  color: #c084fc !important;
+}
+
+html.dark-theme .sidebar-left-secondary .childNav li.nav-item a,
+body.dark-theme .sidebar-left-secondary .childNav li.nav-item a {
+  color: #94a3b8 !important;
+}
+
+html.dark-theme .sidebar-left-secondary .childNav li.nav-item a:hover,
+body.dark-theme .sidebar-left-secondary .childNav li.nav-item a:hover {
+  background: #252538 !important;
+  color: #ffffff !important;
+}
+
+/* 4. MAIN CONTENT, CARDS & FOOTER */
+html.dark-theme .main-content-wrap,
+body.dark-theme .main-content-wrap,
+.dark-theme .main-content-wrap {
+  background-color: #12121e !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark-theme .card,
+body.dark-theme .card,
+.dark-theme .card {
+  background-color: #1a1a2e !important;
+  border-color: #28283f !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark-theme .app-footer,
+body.dark-theme .app-footer,
+.dark-theme .app-footer {
+  background: #161626 !important;
+  border-top: 1px solid #28283f !important;
+  color: #94a3b8 !important;
+}

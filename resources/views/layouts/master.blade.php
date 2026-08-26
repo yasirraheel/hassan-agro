@@ -16,6 +16,9 @@
           var isDark = localStorage.getItem('theme_dark') === 'true';
           if (isDark) {
             document.documentElement.classList.add('dark-theme');
+            if (document.body) {
+              document.body.classList.add('dark-theme');
+            }
           }
         } catch(e) {}
       })();
@@ -75,13 +78,12 @@
           }
         }, true);
 
-        // Click handler for theme toggle
+        // Click handler for theme toggle (Customizer & TopNav Sun/Moon button)
         document.addEventListener('click', function(e) {
-          var sw = e.target.closest('.customizer .switch, .customizer .slider, .customizer input[type="checkbox"]');
-          if (sw) {
+          var btn = e.target.closest('.customizer .switch, .customizer .slider, .customizer input[type="checkbox"], .nav-icon-btn, [title="Dark Mode"], [title="Light Mode"]');
+          if (btn) {
             setTimeout(function() {
-              var chk = document.querySelector('.customizer input[type="checkbox"]');
-              var isDark = chk ? chk.checked : document.body.classList.contains('dark-theme');
+              var isDark = document.body.classList.contains('dark-theme');
               localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
               syncTheme();
             }, 60);
@@ -95,6 +97,11 @@
               if (m.attributeName === 'class') {
                 var isDark = document.body.classList.contains('dark-theme');
                 localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
+                if (isDark) {
+                  document.documentElement.classList.add('dark-theme');
+                } else {
+                  document.documentElement.classList.remove('dark-theme');
+                }
               }
             });
           });

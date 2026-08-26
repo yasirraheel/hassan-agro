@@ -102,10 +102,11 @@ const actions = {
             commit('setDateFormat', user.date_format || 'YYYY-MM-DD');
             // Set price format from database
             commit('setPriceFormat', user.price_format || null);
-            // Set dark mode from database and sync with config store
-            const darkMode = user.dark_mode ?? false;
+            // Set dark mode: prioritize localStorage if user set it, else database
+            const localDark = typeof localStorage !== 'undefined' ? localStorage.getItem('theme_dark') : null;
+            const darkMode = (localDark !== null) ? (localDark === 'true') : (user.dark_mode ?? false);
             commit('setDarkMode', darkMode);
-            // Sync dark mode to config store (themeMode) - access config module mutation
+            // Sync dark mode to config store (themeMode)
             commit('config/setDarkMode', darkMode, { root: true });
 
         } catch (error) {
@@ -116,8 +117,9 @@ const actions = {
             commit('SetDefaultLanguage', { i18n, Language: 'en' });
             commit('setDateFormat', 'YYYY-MM-DD');
             commit('setPriceFormat', null);
-            commit('setDarkMode', false);
-            commit('config/setDarkMode', false, { root: true });
+            const localDark = typeof localStorage !== 'undefined' ? localStorage.getItem('theme_dark') === 'true' : false;
+            commit('setDarkMode', localDark);
+            commit('config/setDarkMode', localDark, { root: true });
         }
     },
 
