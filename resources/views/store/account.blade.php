@@ -4,8 +4,8 @@
 @php
   /** @var \App\Models\EcommerceClient|null $me */
   $me = Auth::guard('store')->user();
-  $updateUrl = url('/online_store/account');
-  $ordersUrl = url('/online_store/account/orders');
+  $updateUrl = route('account.update');
+  $ordersUrl = route('account.orders');
 @endphp
 
 <section class="border-bottom bg-gradient-subtle">

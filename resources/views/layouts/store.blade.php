@@ -40,11 +40,11 @@
   $client = Auth::guard('store')->user();
 
   // Account links (safe fallbacks if the named routes don't exist)
-  $accountUrl   = url('/online_store/account');
-  $ordersUrl    = url('/online_store/account/orders');
-  $logoutUrl    = url('/online_store/logout');
-  $loginUrl     = url('/online_store/login');
-  $registerUrl  = url('/online_store/register');
+  $accountUrl   = url('/account');
+  $ordersUrl    = url('/account/orders');
+  $logoutUrl    = route('store.logout');
+  $loginUrl     = route('store.login.show');
+  $registerUrl  = route('store.register.show');
 
   // Avatar helpers
   $displayName = $client ? ($client->username ?: ($client->email ?? __('messages.Account'))) : '';
