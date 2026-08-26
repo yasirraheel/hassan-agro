@@ -48,68 +48,66 @@
     </div>
 
     <script>
-      // Dark Mode & Layout Persistence Sync
+      // Robust Dark Mode Persistence System
       (function() {
-        function syncTheme() {
+        function getStoredDark() {
           try {
-            var isDark = localStorage.getItem('theme_dark') === 'true';
-            if (isDark) {
-              document.body.classList.add('dark-theme');
-              document.documentElement.classList.add('dark-theme');
-            } else {
-              document.body.classList.remove('dark-theme');
-              document.documentElement.classList.remove('dark-theme');
-            }
+            return localStorage.getItem('theme_dark') === 'true';
+          } catch(e) {
+            return false;
+          }
+        }
+
+        function setStoredDark(isDark) {
+          try {
+            localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
           } catch(e) {}
         }
 
-        // Apply immediately
-        syncTheme();
-
-        // Listen for Customizer changes (checkbox / switch)
-        document.addEventListener('change', function(e) {
-          var switchParent = e.target.closest('.customizer');
-          if (switchParent) {
-            setTimeout(function() {
-              var isDark = document.body.classList.contains('dark-theme') || (e.target.checked && e.target.closest('.switch'));
-              localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
-              syncTheme();
-            }, 50);
+        function enforceTheme() {
+          var isDark = getStoredDark();
+          if (isDark) {
+            if (!document.documentElement.classList.contains('dark-theme')) {
+              document.documentElement.classList.add('dark-theme');
+            }
+            if (document.body && !document.body.classList.contains('dark-theme')) {
+              document.body.classList.add('dark-theme');
+            }
+          } else {
+            if (document.documentElement.classList.contains('dark-theme')) {
+              document.documentElement.classList.remove('dark-theme');
+            }
+            if (document.body && document.body.classList.contains('dark-theme')) {
+              document.body.classList.remove('dark-theme');
+            }
           }
-        }, true);
-
-        // Click handler for theme toggle (Customizer & TopNav Sun/Moon button)
-        document.addEventListener('click', function(e) {
-          var btn = e.target.closest('.customizer .switch, .customizer .slider, .customizer input[type="checkbox"], .nav-icon-btn, [title="Dark Mode"], [title="Light Mode"]');
-          if (btn) {
-            setTimeout(function() {
-              var isDark = document.body.classList.contains('dark-theme');
-              localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
-              syncTheme();
-            }, 60);
-          }
-        }, true);
-
-        // MutationObserver to watch body class changes and persist them
-        if (typeof MutationObserver !== 'undefined') {
-          var observer = new MutationObserver(function(mutations) {
-            mutations.forEach(function(m) {
-              if (m.attributeName === 'class') {
-                var isDark = document.body.classList.contains('dark-theme');
-                localStorage.setItem('theme_dark', isDark ? 'true' : 'false');
-                if (isDark) {
-                  document.documentElement.classList.add('dark-theme');
-                } else {
-                  document.documentElement.classList.remove('dark-theme');
-                }
-              }
-            });
-          });
-          observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         }
 
-        window.addEventListener('load', syncTheme);
-        document.addEventListener('DOMContentLoaded', syncTheme);
+        // Apply immediately
+        enforceTheme();
+
+        // Handle user clicking the toggle button in TopNav (sun/moon) or Customizer switch
+        document.addEventListener('click', function(e) {
+          var target = e.target;
+          var btn = target.closest('.nav-icon-btn, [title="Dark Mode"], [title="Light Mode"], .customizer .switch, .customizer .slider, .customizer input[type="checkbox"]');
+          if (btn) {
+            setTimeout(function() {
+              var nowDark = !getStoredDark();
+              var chk = document.querySelector('.customizer input[type="checkbox"]');
+              if (chk && (target === chk || target.closest('.switch') || target.closest('.slider'))) {
+                nowDark = chk.checked;
+              }
+              setStoredDark(nowDark);
+              enforceTheme();
+            }, 100);
+          }
+        }, true);
+
+        // Keep enforcing theme continuously so Vue rendering / route changes cannot strip it
+        setInterval(enforceTheme, 150);
+
+        window.addEventListener('load', enforceTheme);
+        document.addEventListener('DOMContentLoaded', enforceTheme);
       })();
     </script>
 
