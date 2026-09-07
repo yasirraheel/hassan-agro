@@ -39,6 +39,33 @@
             {{ $s->hero_subtitle ?? 'High-Performance Fertilizers, Pesticides, Herbicides & Seed Care for Maximum Crop Yield in Ahmedpur East and Across Pakistan.' }}
           </p>
 
+          {{-- Hero Real-Time Search Bar (App-Style) --}}
+          <div class="hero-search-box p-2 mb-3 bg-white rounded-pill shadow-lg border border-primary border-opacity-25 position-relative">
+            <div class="d-flex align-items-center">
+              <div class="ps-3 pe-2 text-primary fs-5"><i class="bi bi-search"></i></div>
+              <input type="text"
+                     class="form-control border-0 shadow-none hero-search-input fs-6"
+                     placeholder="Search 100+ Formulations, Urea, Fertilizers, Seeds, Brands..."
+                     autocomplete="off"
+                     onclick="window.openElasticSearch(this.value)"
+                     onfocus="window.openElasticSearch(this.value)">
+              <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 shadow-sm"
+                      onclick="window.openElasticSearch()">
+                <span class="d-none d-sm-inline">Search</span> <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          {{-- Quick Popular Tags under Hero Search --}}
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+            <span class="text-muted small fw-semibold me-1"><i class="bi bi-lightning-charge-fill text-warning"></i> Trending:</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Sona Urea'); window.openElasticSearch('Sona Urea');">Sona Urea</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('DAP'); window.openElasticSearch('DAP');">DAP</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Coragen'); window.openElasticSearch('Coragen');">Coragen</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Zinc'); window.openElasticSearch('Zinc');">Zinc Sulfate</span>
+            <span class="badge search-tag d-none d-md-inline-block" onclick="window.setElasticSearchQuery('Wheat Seed'); window.openElasticSearch('Wheat Seed');">Wheat Seed</span>
+          </div>
+
           <div class="d-flex flex-wrap align-items-center gap-3">
             <a href="{{ route('store.shop') }}" class="btn btn-primary btn-lg px-4 py-3 rounded-pill shadow-sm fw-bold d-inline-flex align-items-center gap-2">
               <i class="bi bi-cart3"></i> Explore All Products

@@ -142,12 +142,31 @@
         @endif
         <span class="text-primary">{{ $s->store_name ?? __('messages.Store') }}</span>
       </a>
+
+      {{-- Desktop Real-Time Search Bar Trigger --}}
+      <div class="store-search-trigger d-none d-lg-flex align-items-center ms-3 me-auto" onclick="window.openElasticSearch()" role="button" tabindex="0" title="Search agricultural chemicals, fertilizers, seeds...">
+        <i class="bi bi-search text-primary me-2"></i>
+        <span class="search-placeholder text-muted small">Search chemicals, fertilizers, seeds, brands...</span>
+        <kbd class="search-kbd-badge ms-3">Ctrl K</kbd>
+      </div>
+
+      {{-- Mobile Header Icons (Search + Cart Quick Actions) --}}
+      <div class="d-flex align-items-center gap-1 d-lg-none ms-auto me-2">
+        <button type="button" class="btn btn-light rounded-circle store-search-icon-btn shadow-sm" onclick="window.openElasticSearch()" aria-label="Search" title="Search Products">
+          <i class="bi bi-search text-primary fs-6"></i>
+        </button>
+        <button type="button" class="btn btn-light rounded-circle store-search-icon-btn shadow-sm position-relative" data-bs-toggle="offcanvas" data-bs-target="#miniCart" aria-label="Cart">
+          <i class="bi bi-cart fs-6"></i>
+          <span class="mobile-cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.65rem; padding: 0.25em 0.45em;">0</span>
+        </button>
+      </div>
+
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item">
             <a class="nav-link" href="{{ route('store.index') }}">{{ __('messages.Home') }}</a>
           </li>
@@ -589,10 +608,11 @@
     var badge = document.getElementById('cart-badge');
     function money(v, c){ var sym = c || '$'; return sym + Number(v||0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function updateBadge(){
-      if(!badge) return;
       var c = CartLS.get();
       var count = c.items.reduce(function(a,i){return a + (i.qty||0)}, 0);
-      badge.textContent = count;
+      if(badge) badge.textContent = count;
+      var mobileBadges = document.querySelectorAll('.mobile-cart-badge');
+      mobileBadges.forEach(function(mb){ mb.textContent = count; });
     }
     updateBadge();
     window.addEventListener('cart:changed', updateBadge);
@@ -744,6 +764,9 @@
     });
   }
   </script>
+
+  {{-- Elastic Real-Time Search Modal Component --}}
+  @include('store.partials.elastic-search-modal')
 
   {!! $s->custom_js ?? '' !!}
 </body>

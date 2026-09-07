@@ -69,6 +69,7 @@ if ($installed === true) {
         Route::post('/contact', [StoreFrontController::class, 'sendContact'])->name('store.contact.send');
         Route::post('/store/orders', [CheckoutController::class, 'store'])->name('store.orders.store');
         Route::get('/collections/{slug}', [StoreFrontController::class, 'collection'])->name('store.collection.show');
+        Route::get('/api/store/live-search', [StoreFrontController::class, 'liveSearch'])->name('store.liveSearch');
 
         Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
         Route::post('/contact/send', [MessageController::class, 'store'])->name('store.contact.send.legacy');

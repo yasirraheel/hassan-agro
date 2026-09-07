@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Collection;
 use App\Models\Product;
@@ -697,5 +698,235 @@ class StoreFrontController extends Controller
         }
 
         return $q->distinct()->pluck('product_id')->all();
+    }
+
+    /**
+     * Real-time Elastic / Fuzzy Live Search for Storefront.
+     * Searches products, categories, brands, formulations with pricing and stock calculations.
+     */
+    public function liveSearch(Request $request)
+    {
+        $s = StoreSetting::first() ?? new StoreSetting();
+        $q = trim((string) $request->get('q', ''));
+        $categoryId = $request->get('category_id');
+        $limit = max(1, min(20, (int) $request->get('limit', 8)));
+        $currency = $s->currency_code ?? 'Rs ';
+
+        // 1) Shared Price Expressions (mirrors shop / index)
+        $minVariantSub = DB::table('product_variants')
+            ->select('product_id', DB::raw('MIN(price) AS min_variant_price'))
+            ->groupBy('product_id');
+
+        $baseExpr = 'COALESCE(pvmin.min_variant_price, products.price)';
+        $discValExpr = 'IFNULL(products.discount, 0)';
+        $afterDiscountExpr = "GREATEST(0,
+            CASE
+                WHEN products.discount_method = '1' THEN $baseExpr - ($baseExpr * ($discValExpr/100))
+                WHEN products.discount_method = '2' THEN $baseExpr - LEAST($discValExpr, $baseExpr)
+                ELSE $baseExpr
+            END
+        )";
+
+        $taxRateExpr = 'COALESCE(products.TaxNet, 0)';
+        $finalExpr = "ROUND(
+            CASE
+                WHEN products.tax_method = '2' THEN $afterDiscountExpr
+                ELSE $afterDiscountExpr * (1 + ($taxRateExpr/100))
+            END, 2
+        )";
+
+        // 2) If query is empty or very short, return trending categories & featured items
+        if (mb_strlen($q) < 1) {
+            $categories = Category::withCount(['products' => function ($query) {
+                $query->where('is_active', 1)->where('hide_from_online_store', 0)->whereNull('deleted_at');
+            }])
+            ->having('products_count', '>', 0)
+            ->orderBy('products_count', 'desc')
+            ->take(6)
+            ->get(['id', 'name', 'code']);
+
+            $featured = Product::query()
+                ->whereNull('products.deleted_at')
+                ->where('products.is_active', 1)
+                ->where('products.hide_from_online_store', 0)
+                ->with(['variants:id,product_id,name,price,image', 'category:id,name', 'brand:id,name'])
+                ->leftJoinSub($minVariantSub, 'pvmin', function ($join) {
+                    $join->on('pvmin.product_id', '=', 'products.id');
+                })
+                ->addSelect(
+                    'products.*',
+                    DB::raw("$baseExpr AS base_price"),
+                    DB::raw("$afterDiscountExpr AS after_discount"),
+                    DB::raw("$finalExpr AS final_display_price")
+                )
+                ->orderBy('products.id', 'desc')
+                ->take(6)
+                ->get();
+
+            $this->attachStockToProducts($featured, $s->default_warehouse_id);
+
+            $formattedProducts = $featured->map(function ($p) use ($currency, $s) {
+                return $this->formatSearchProduct($p, $currency, $s);
+            });
+
+            return response()->json([
+                'success' => true,
+                'query' => '',
+                'total' => $featured->count(),
+                'currency' => $currency,
+                'products' => $formattedProducts,
+                'categories' => $categories->map(fn($c) => [
+                    'id' => $c->id,
+                    'name' => $c->name,
+                    'url' => route('store.shop', ['category' => $c->id]),
+                    'count' => $c->products_count,
+                ]),
+                'brands' => [],
+                'is_trending' => true,
+            ]);
+        }
+
+        // 3) Search Products with Multi-token and Elastic Scoring
+        $tokens = array_filter(preg_split('/\s+/', $q), fn($t) => mb_strlen($t) > 0);
+
+        $query = Product::query()
+            ->whereNull('products.deleted_at')
+            ->where('products.is_active', 1)
+            ->where('products.hide_from_online_store', 0)
+            ->with(['variants:id,product_id,name,price,image', 'category:id,name', 'brand:id,name'])
+            ->leftJoinSub($minVariantSub, 'pvmin', function ($join) {
+                $join->on('pvmin.product_id', '=', 'products.id');
+            })
+            ->addSelect(
+                'products.*',
+                DB::raw("$baseExpr AS base_price"),
+                DB::raw("$afterDiscountExpr AS after_discount"),
+                DB::raw("$finalExpr AS final_display_price")
+            );
+
+        if ($categoryId && is_numeric($categoryId)) {
+            $query->where('products.category_id', (int) $categoryId);
+        }
+
+        // Elastic Match: Exact, Prefix, Full phrase, or individual tokens
+        $query->where(function ($sub) use ($q, $tokens) {
+            $sub->where('products.name', 'like', "%{$q}%")
+                ->orWhere('products.code', 'like', "%{$q}%")
+                ->orWhere('products.note', 'like', "%{$q}%")
+                ->orWhereHas('category', function ($cq) use ($q) {
+                    $cq->where('name', 'like', "%{$q}%");
+                })
+                ->orWhereHas('brand', function ($bq) use ($q) {
+                    $bq->where('name', 'like', "%{$q}%");
+                })
+                ->orWhereHas('variants', function ($vq) use ($q) {
+                    $vq->where('name', 'like', "%{$q}%");
+                });
+
+            if (count($tokens) > 1) {
+                $sub->orWhere(function ($allTokensQuery) use ($tokens) {
+                    foreach ($tokens as $token) {
+                        $allTokensQuery->where(function ($tq) use ($token) {
+                            $tq->where('products.name', 'like', "%{$token}%")
+                               ->orWhere('products.code', 'like', "%{$token}%")
+                               ->orWhere('products.note', 'like', "%{$token}%");
+                        });
+                    }
+                });
+            }
+        });
+
+        // Smart ordering: exact matches on code/name first, then prefix, then general
+        $escapedQ = addslashes($q);
+        $query->orderByRaw("
+            CASE
+                WHEN products.code = '{$escapedQ}' THEN 1
+                WHEN products.name = '{$escapedQ}' THEN 2
+                WHEN products.name LIKE '{$escapedQ}%' THEN 3
+                WHEN products.code LIKE '{$escapedQ}%' THEN 4
+                WHEN products.name LIKE '%{$escapedQ}%' THEN 5
+                ELSE 6
+            END ASC, products.id DESC
+        ");
+
+        $totalCount = (clone $query)->count();
+        $products = $query->take($limit)->get();
+
+        $this->attachStockToProducts($products, $s->default_warehouse_id);
+
+        $formattedProducts = $products->map(function ($p) use ($currency, $s) {
+            return $this->formatSearchProduct($p, $currency, $s);
+        });
+
+        // 4) Search Categories
+        $matchedCategories = Category::query()
+            ->whereNull('deleted_at')
+            ->where('name', 'like', "%{$q}%")
+            ->withCount(['products' => function ($query) {
+                $query->where('is_active', 1)->where('hide_from_online_store', 0)->whereNull('deleted_at');
+            }])
+            ->take(4)
+            ->get(['id', 'name']);
+
+        // 5) Search Brands
+        $matchedBrands = Brand::query()
+            ->whereNull('deleted_at')
+            ->where('name', 'like', "%{$q}%")
+            ->take(3)
+            ->get(['id', 'name']);
+
+        return response()->json([
+            'success' => true,
+            'query' => $q,
+            'total' => $totalCount,
+            'currency' => $currency,
+            'products' => $formattedProducts,
+            'categories' => $matchedCategories->map(fn($c) => [
+                'id' => $c->id,
+                'name' => $c->name,
+                'url' => route('store.shop', ['category' => $c->id]),
+                'count' => $c->products_count,
+            ]),
+            'brands' => $matchedBrands->map(fn($b) => [
+                'id' => $b->id,
+                'name' => $b->name,
+                'url' => route('store.shop', ['q' => $b->name]),
+            ]),
+            'is_trending' => false,
+        ]);
+    }
+
+    private function formatSearchProduct($p, $currency, $s)
+    {
+        $img = $p->image ? asset('images/products/' . $p->image) : asset('images/products/no-image.png');
+        $displayPrice = (float) ($p->final_display_price ?? $p->price ?? 0);
+        $hasVariants = $p->relationLoaded('variants') && $p->variants && $p->variants->isNotEmpty();
+        $stock = (float) ($p->stock ?? 0);
+        $allowOverselling = (bool) ($s->allow_overselling ?? true);
+        $inStock = $allowOverselling || ($hasVariants ? $p->variants->contains(fn($v) => (float)($v->stock ?? 0) > 0) : $stock > 0);
+
+        return [
+            'id' => (int) $p->id,
+            'name' => (string) $p->name,
+            'code' => (string) ($p->code ?? ''),
+            'slug' => (string) ($p->slug ?? $p->id),
+            'category_name' => (string) ($p->category->name ?? 'General'),
+            'category_id' => $p->category_id ? (int) $p->category_id : null,
+            'brand_name' => (string) ($p->brand->name ?? ''),
+            'image_url' => $img,
+            'detail_url' => route('store.product.show', $p->code ?: $p->id),
+            'price' => $displayPrice,
+            'formatted_price' => $currency . number_format($displayPrice, 2, '.', ','),
+            'in_stock' => $inStock,
+            'stock' => $stock,
+            'has_variants' => $hasVariants,
+            'variants' => $hasVariants ? $p->variants->map(fn($v) => [
+                'id' => $v->id,
+                'name' => $v->name,
+                'price' => (float) ($v->price ?? 0),
+                'image' => $v->image ? asset('images/products/' . $v->image) : null,
+                'stock' => (float) ($v->stock ?? 0),
+            ]) : [],
+        ];
     }
 }
