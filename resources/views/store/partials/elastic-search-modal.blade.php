@@ -76,13 +76,14 @@
           </div>
 
           <div class="d-flex flex-wrap gap-2 mb-4" id="elasticPopularTags">
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Sona Urea')"><i class="bi bi-search me-1"></i>Sona Urea</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('DAP Fertilizer')"><i class="bi bi-search me-1"></i>DAP Fertilizer</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Coragen')"><i class="bi bi-search me-1"></i>Coragen (Chlorantraniliprole)</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Emamectin')"><i class="bi bi-search me-1"></i>Emamectin Benzoate</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Zinc Sulfate')"><i class="bi bi-search me-1"></i>Zinc 33% (Micronutrient)</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Wheat Seed')"><i class="bi bi-search me-1"></i>Wheat Seed Consignment</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Potash')"><i class="bi bi-search me-1"></i>SOP / MOP Potash</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Goldmix')"><i class="bi bi-search me-1"></i>Goldmix</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Safner')"><i class="bi bi-search me-1"></i>Safner</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Herbicides')"><i class="bi bi-search me-1"></i>Herbicides</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Insecticides')"><i class="bi bi-search me-1"></i>Insecticides</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Micronutrients')"><i class="bi bi-search me-1"></i>Micronutrients</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Seeds')"><i class="bi bi-search me-1"></i>Seeds Consignment</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Decker')"><i class="bi bi-search me-1"></i>Decker</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Weedgrip')"><i class="bi bi-search me-1"></i>Weedgrip</span>
           </div>
 
           {{-- Recent Searches (From LocalStorage) --}}

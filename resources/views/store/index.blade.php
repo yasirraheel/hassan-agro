@@ -58,12 +58,13 @@
 
           {{-- Quick Popular Tags under Hero Search --}}
           <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
-            <span class="text-muted small fw-semibold me-1"><i class="bi bi-lightning-charge-fill text-warning"></i> Trending:</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Sona Urea'); window.openElasticSearch('Sona Urea');">Sona Urea</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('DAP'); window.openElasticSearch('DAP');">DAP</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Coragen'); window.openElasticSearch('Coragen');">Coragen</span>
-            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Zinc'); window.openElasticSearch('Zinc');">Zinc Sulfate</span>
-            <span class="badge search-tag d-none d-md-inline-block" onclick="window.setElasticSearchQuery('Wheat Seed'); window.openElasticSearch('Wheat Seed');">Wheat Seed</span>
+            <span class="text-muted small fw-semibold me-1"><i class="bi bi-lightning-charge-fill text-warning"></i> Popular:</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Goldmix'); window.openElasticSearch('Goldmix');">Goldmix</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Safner'); window.openElasticSearch('Safner');">Safner</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Herbicides'); window.openElasticSearch('Herbicides');">Herbicides</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Insecticides'); window.openElasticSearch('Insecticides');">Insecticides</span>
+            <span class="badge search-tag" onclick="window.setElasticSearchQuery('Micronutrients'); window.openElasticSearch('Micronutrients');">Micronutrients</span>
+            <span class="badge search-tag d-none d-md-inline-block" onclick="window.setElasticSearchQuery('Decker'); window.openElasticSearch('Decker');">Decker</span>
           </div>
 
           <div class="d-flex flex-wrap align-items-center gap-3">
